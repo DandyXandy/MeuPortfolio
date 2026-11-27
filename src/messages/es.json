@@ -633,5 +633,21 @@
       "subtitle": "El enlace puede estar incorrecto o haber expirado. Si crees que esto es un error, escríbeme por WhatsApp y lo reviso.",
       "backHome": "Volver al inicio"
     }
+  },
+  "promo": {
+    "name": "Navidad Dandy Digital 2026",
+    "badge": "Navidad",
+    "bannerTitle": "Tu negocio con web propia esta Navidad",
+    "bannerOffer": "Ahorra desde {amount} y llévate una sección de campaña gratis.",
+    "validUntil": "Válido hasta el {date} (hora de Lima).",
+    "cta": "Escríbeme por WhatsApp",
+    "seePrices": "Ver precios de Navidad",
+    "whatsappMessage": "Hola Dandy, vi la promo de Navidad y quiero una web para mi negocio",
+    "planMessage": "Hola Dandy, vi la promo de Navidad y me interesa el plan {plan}",
+    "normalPrice": "Precio normal:",
+    "gift": "Gratis: 1 página o sección de campaña para tus promos de diciembre (vale {value}).",
+    "readyBefore": "Lista antes del {ready} si confirmas y envías tu material hasta el {date}.",
+    "cardCta": "Quiero este plan",
+    "slots": "Cupos disponibles: {count}"
   }
 }

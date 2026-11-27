@@ -633,5 +633,21 @@
       "subtitle": "The link may be incorrect or expired. If you think this is a mistake, message me on WhatsApp and I'll check.",
       "backHome": "Back to home"
     }
+  },
+  "promo": {
+    "name": "Dandy Digital Christmas 2026",
+    "badge": "Christmas",
+    "bannerTitle": "Your business with its own website this Christmas",
+    "bannerOffer": "Save from {amount} and get a campaign section for free.",
+    "validUntil": "Valid until {date} (Lima time).",
+    "cta": "Message me on WhatsApp",
+    "seePrices": "See Christmas prices",
+    "whatsappMessage": "Hi Dandy, I saw the Christmas promo and I want a website for my business",
+    "planMessage": "Hi Dandy, I saw the Christmas promo and I'm interested in the {plan} plan",
+    "normalPrice": "Regular price:",
+    "gift": "Free: 1 campaign page or section for your December offers (worth {value}).",
+    "readyBefore": "Ready before {ready} if you confirm and send your content by {date}.",
+    "cardCta": "I want this plan",
+    "slots": "Spots available: {count}"
   }
 }

@@ -5,6 +5,7 @@ import About from '@/components/About';
 import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
 import Currently from '@/components/Currently';
+import PromoBanner from '@/components/promo/PromoBanner';
 import Plans from '@/components/Plans';
 import RequestProjectCta from '@/components/RequestProjectCta';
 import Contact from '@/components/Contact';
@@ -42,6 +43,7 @@ export default function HomePage() {
         <About />
         <Skills />
         <Currently />
+        <PromoBanner />
         <Plans />
         <RequestProjectCta />
         <Contact />

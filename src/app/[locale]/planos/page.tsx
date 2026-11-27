@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import AosInit from '@/components/AosInit';
+import PlanPromo from '@/components/promo/PlanPromo';
 import { PLANS, COMPARISON_ROWS, EXTRAS, MAINTENANCE_PLANS, CONDITIONS_COUNT, formatSoles } from '@/lib/plans/data';
 import { buildAlternates } from '@/lib/site';
 import type { Locale } from '@/i18n/routing';
@@ -58,10 +59,16 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
                 <p className="font-display text-lg font-semibold text-mist">
                   {t(`items.${plan.id}.title`)}
                 </p>
-                <p className="mt-1 text-sm text-mist/60">
-                  {t('from')}{' '}
-                  <span className="font-semibold text-mist">{formatSoles(plan.priceFrom)}</span>
-                </p>
+                <PlanPromo
+                  planId={plan.id}
+                  priceFrom={plan.priceFrom}
+                  fallback={
+                    <p className="mt-1 text-sm text-mist/60">
+                      {t('from')}{' '}
+                      <span className="font-semibold text-mist">{formatSoles(plan.priceFrom)}</span>
+                    </p>
+                  }
+                />
                 <p className="mt-2 flex items-center gap-1.5 text-xs text-mist/60">
                   <Clock size={13} className="text-violet-light" />
                   {t('delivery', { days: plan.deliveryDays })}
@@ -103,9 +110,16 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
                       <p className="font-display text-sm font-semibold text-mist">
                         {t(`items.${plan.id}.title`)}
                       </p>
-                      <p className="mt-1 text-xs font-normal text-mist/60">
-                        {t('from')} {formatSoles(plan.priceFrom)}
-                      </p>
+                      <PlanPromo
+                        compact
+                        planId={plan.id}
+                        priceFrom={plan.priceFrom}
+                        fallback={
+                          <p className="mt-1 text-xs font-normal text-mist/60">
+                            {t('from')} {formatSoles(plan.priceFrom)}
+                          </p>
+                        }
+                      />
                       <p className="mt-1 text-xs font-normal text-mist/60">
                         {t('delivery', { days: plan.deliveryDays })}
                       </p>

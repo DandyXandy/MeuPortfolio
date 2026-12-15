@@ -3,10 +3,11 @@ import { routing } from '@/i18n/routing';
 import { featuredProjects } from '@/data/projects';
 import { SITE_URL } from '@/lib/site';
 
-// Rutas públicas indexables. La página privada /projeto/[token] queda
-// afuera a propósito (ya lleva `robots: { index: false }`, y sus
-// tokens no deben aparecer nunca en un sitemap público).
-const STATIC_PATHS = ['', '/planos', '/solicitar-projeto', '/continuar-projeto'];
+// Rutas públicas indexables. Quedan afuera a propósito:
+// - /projeto/[token]: privada (robots index:false; sus tokens nunca
+//   deben aparecer en un sitemap público);
+// - /continuar-projeto: formulario de quien ya es cliente (noindex).
+const STATIC_PATHS = ['', '/planos', '/solicitar-projeto'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const caseStudyPaths = featuredProjects
@@ -16,11 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [...STATIC_PATHS, ...caseStudyPaths];
 
   return paths.flatMap((path) =>
+    // Sin lastModified/changeFrequency/priority: Google ignora
+    // changefreq y priority, y un lastmod = fecha del build (todas iguales)
+    // no es verdadero. Mejor no mandarlo que mandarlo falso.
     routing.locales.map((locale) => ({
       url: `${SITE_URL}/${locale}${path}`,
-      lastModified: new Date(),
-      changeFrequency: path === '' ? ('weekly' as const) : ('monthly' as const),
-      priority: path === '' ? 1 : path.startsWith('/projects/') ? 0.8 : 0.5,
     }))
   );
 }

@@ -28,9 +28,14 @@ export default function Hero() {
       />
 
       <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+        {/* SEO/velocidad (2026-12-14): el eyebrow, el H1 y el tagline se
+            dibujan VISIBLES desde el HTML del servidor; solo se mueven (y),
+            sin opacity:0. Con opacity:0 el texto principal (el elemento LCP)
+            esperaba al JavaScript: LCP 3,8 s en celular y la captura de
+            Google salía vacía. */}
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 16 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.8 }}
           className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest2 text-violet-light"
         >
@@ -38,8 +43,8 @@ export default function Hero() {
         </motion.p>
 
         <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.9, delay: 0.15 }}
           className="text-aurora-gradient font-display text-5xl font-semibold leading-tight sm:text-6xl md:text-7xl lg:text-8xl"
         >
@@ -47,8 +52,8 @@ export default function Hero() {
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.9, delay: 0.3 }}
           className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-mist/70 sm:text-lg"
         >

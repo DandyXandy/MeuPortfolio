@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import RequestProjectWizard from '@/components/request-project/RequestProjectWizard';
 import AosInit from '@/components/AosInit';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 import type { Locale } from '@/i18n/routing';
 
 export async function generateMetadata({
@@ -14,11 +14,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'requestProject' });
 
-  return {
-    title: t('title'),
-    description: t('subtitle'),
-    alternates: buildAlternates(locale as Locale, '/solicitar-projeto'),
-  };
+  return pageMetadata(locale as Locale, '/solicitar-projeto', t('title'), t('subtitle'));
 }
 
 export default async function RequestProjectPage({

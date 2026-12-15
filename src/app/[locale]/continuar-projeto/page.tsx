@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import ContinueProjectWizard from '@/components/continue-project/ContinueProjectWizard';
 import AosInit from '@/components/AosInit';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 import type { Locale } from '@/i18n/routing';
 
 export async function generateMetadata({
@@ -14,10 +14,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'continueProject' });
 
+  // Página de formulario para quien ya es cliente: no tiene nada que
+  // buscar en Google. noindex (sigue los links) y fuera del sitemap.
   return {
-    title: t('title'),
-    description: t('subtitle'),
-    alternates: buildAlternates(locale as Locale, '/continuar-projeto'),
+    ...pageMetadata(locale as Locale, '/continuar-projeto', t('title'), t('subtitle')),
+    robots: { index: false, follow: true },
   };
 }
 

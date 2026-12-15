@@ -8,7 +8,7 @@ import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import AosInit from '@/components/AosInit';
 import { featuredProjects } from '@/data/projects';
-import { buildAlternates } from '@/lib/site';
+import { pageMetadata } from '@/lib/site';
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -34,11 +34,12 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'projects' });
   const tCase = await getTranslations({ locale, namespace: 'caseStudies' });
 
-  return {
-    title: t(`items.${project.id}.title`),
-    description: tCase(`${slug}.overview`),
-    alternates: buildAlternates(locale as Locale, `/projects/${slug}`),
-  };
+  return pageMetadata(
+    locale as Locale,
+    `/projects/${slug}`,
+    t(`items.${project.id}.title`),
+    tCase(`${slug}.overview`),
+  );
 }
 
 export default async function CaseStudyPage({

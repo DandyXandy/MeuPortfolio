@@ -32,6 +32,50 @@ export function buildAlternates(locale: Locale, path: string) {
   };
 }
 
+// Metadata de una página interna: título, descripción, canonical/hreflang
+// y TAMBIÉN Open Graph/Twitter propios. En Next, si la página no define
+// `openGraph`, hereda el del layout entero (og:url, og:title y
+// og:description de la home del idioma): al compartir /planos en WhatsApp
+// la vista previa mostraba la home. Al definir `openGraph` acá, Next deja
+// de heredar la imagen del archivo opengraph-image del layout, por eso la
+// imagen (la misma del layout) se declara explícitamente.
+export function pageMetadata(
+  locale: Locale,
+  path: string,
+  title: string,
+  description: string,
+) {
+  const alternates = buildAlternates(locale, path);
+  const fullTitle = `${title} — Dandy Abadie`;
+  const image = (kind: 'opengraph-image' | 'twitter-image') => ({
+    url: `${SITE_URL}/${locale}/${kind}`,
+    width: 1200,
+    height: 630,
+    alt: 'Dandy Abadie — Full-Stack Developer',
+  });
+
+  return {
+    title,
+    description,
+    alternates,
+    openGraph: {
+      type: 'website' as const,
+      siteName: 'Dandy Abadie',
+      title: fullTitle,
+      description,
+      url: alternates.canonical,
+      locale: ogLocale(locale),
+      images: [image('opengraph-image')],
+    },
+    twitter: {
+      card: 'summary_large_image' as const,
+      title: fullTitle,
+      description,
+      images: [image('twitter-image')],
+    },
+  };
+}
+
 // Solo datos reales/verificados (nombre, universidad, redes) — nada de
 // metricas, empleadores o rating inventados.
 export function personJsonLd() {

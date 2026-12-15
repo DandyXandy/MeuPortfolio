@@ -91,3 +91,11 @@ export const CONDITIONS_COUNT = 9;
 export function formatSoles(value: number) {
   return `S/${value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 }
+
+// Valores "desde" para títulos y textos: salen de PLANS y MAINTENANCE_PLANS,
+// así nunca quedan distintos de la tabla de /planos.
+export const PRICE_FROM = Math.min(...PLANS.map((plan) => plan.priceFrom));
+export const DELIVERY_FROM = Math.min(...PLANS.map((plan) => plan.deliveryDays));
+export const MAINTENANCE_FROM = Math.min(
+  ...MAINTENANCE_PLANS.flatMap((group) => group.tiers.map((tier) => tier.price)),
+);

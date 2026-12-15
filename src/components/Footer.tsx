@@ -1,9 +1,12 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { MessageCircle, Mail, Linkedin, Github } from 'lucide-react';
 import { profile, mailtoLink } from '@/data/profile';
+import { Link } from '@/i18n/navigation';
+import { PIURA_PATH } from '@/i18n/routing';
 
 export default async function Footer() {
   const t = await getTranslations('footer');
+  const locale = await getLocale();
   const year = new Date().getFullYear();
 
   const socials = [
@@ -34,6 +37,15 @@ export default async function Footer() {
             </a>
           ))}
         </div>
+
+        {locale === 'es' && (
+          <Link
+            href={PIURA_PATH}
+            className="inline-flex min-h-[44px] items-center text-sm text-mist/70 underline-offset-4 transition-colors hover:text-violet-light hover:underline"
+          >
+            Páginas web en Piura
+          </Link>
+        )}
 
         <p className="text-xs text-mist/60">
           © {year} {profile.fullName}. {t('rights')}

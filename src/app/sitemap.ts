@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { routing } from '@/i18n/routing';
+import { ES_ONLY_PATHS, routing } from '@/i18n/routing';
 import { featuredProjects } from '@/data/projects';
 import { SITE_URL } from '@/lib/site';
 
@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const paths = [...STATIC_PATHS, ...caseStudyPaths];
 
-  return paths.flatMap((path) =>
+  const localized = paths.flatMap((path) =>
     // Sin lastModified/changeFrequency/priority: Google ignora
     // changefreq y priority, y un lastmod = fecha del build (todas iguales)
     // no es verdadero. Mejor no mandarlo que mandarlo falso.
@@ -24,4 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/${locale}${path}`,
     }))
   );
+
+  return [...localized, ...ES_ONLY_PATHS.map((path) => ({ url: `${SITE_URL}/es${path}` }))];
 }

@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,6 +9,7 @@ import {
   CreditCard,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { PIURA_PATH } from '@/i18n/routing';
 import { PLANS, formatSoles } from '@/lib/plans/data';
 
 const ICONS = {
@@ -20,6 +21,7 @@ const ICONS = {
 
 export default async function Plans() {
   const t = await getTranslations('plans');
+  const locale = await getLocale();
 
   return (
     <section id="planos" className="relative bg-ink py-28">
@@ -95,6 +97,17 @@ export default async function Plans() {
             {t('compareCta')}
             <ArrowRight size={16} />
           </Link>
+          {locale === 'es' && (
+            <p className="mt-6 text-sm text-mist/60">
+              ¿Tienes un negocio en Piura?{' '}
+              <Link
+                href={PIURA_PATH}
+                className="font-medium text-violet-light underline underline-offset-4 hover:text-mist"
+              >
+                Mira cómo hago páginas web en Piura
+              </Link>
+            </p>
+          )}
         </div>
       </div>
     </section>

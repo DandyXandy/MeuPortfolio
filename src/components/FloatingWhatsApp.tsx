@@ -5,12 +5,13 @@ import { motion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { whatsappLink } from '@/data/profile';
 
-export default function FloatingWhatsApp() {
+// `message`: texto inicial propio de la página; sin él, el del portafolio.
+export default function FloatingWhatsApp({ message }: { message?: string }) {
   const t = useTranslations('contact');
 
   return (
     <motion.a
-      href={whatsappLink(t('whatsappMessage'))}
+      href={whatsappLink(message ?? t('whatsappMessage'))}
       target="_blank"
       rel="noopener noreferrer"
       initial={{ opacity: 0, scale: 0.6 }}

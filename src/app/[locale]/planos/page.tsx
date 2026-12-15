@@ -9,7 +9,7 @@ import AosInit from '@/components/AosInit';
 import PlanPromo from '@/components/promo/PlanPromo';
 import { PLANS, COMPARISON_ROWS, EXTRAS, MAINTENANCE_PLANS, CONDITIONS_COUNT, formatSoles } from '@/lib/plans/data';
 import { pageMetadata } from '@/lib/site';
-import type { Locale } from '@/i18n/routing';
+import { PIURA_PATH, type Locale } from '@/i18n/routing';
 
 export async function generateMetadata({
   params,
@@ -166,6 +166,17 @@ export default async function PlansPage({ params }: { params: Promise<{ locale: 
               {t('requestCta')}
               <ArrowRight size={16} />
             </Link>
+            {locale === 'es' && (
+              <p className="mt-6 text-sm text-mist/60">
+                ¿Tienes un negocio en Piura?{' '}
+                <Link
+                  href={PIURA_PATH}
+                  className="font-medium text-violet-light underline underline-offset-4 hover:text-mist"
+                >
+                  Mira cómo hago páginas web en Piura
+                </Link>
+              </p>
+            )}
           </div>
 
           {/* Extras */}

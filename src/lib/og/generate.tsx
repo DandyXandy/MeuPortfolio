@@ -15,8 +15,12 @@ const TAGLINES: Record<Locale, string> = {
 // no un asset estático — no había ningún logo/branding propio del portfolio
 // del que partir, así que se reconstruye la identidad visual del sitio
 // (fondo casi negro, blobs de gradiente aurora) directamente acá.
-export function generateOgImage(locale: string) {
-  const tagline = TAGLINES[locale as Locale] ?? TAGLINES.pt;
+// `content` reemplaza los textos en páginas con marca propia (Dandy Digital).
+export function generateOgImage(
+  locale: string,
+  content?: { badge: string; title: string; tagline: string },
+) {
+  const tagline = content?.tagline ?? TAGLINES[locale as Locale] ?? TAGLINES.pt;
 
   return new ImageResponse(
     (
@@ -74,19 +78,19 @@ export function generateOgImage(locale: string) {
             textTransform: 'uppercase',
           }}
         >
-          Full-Stack Developer
+          {content?.badge ?? 'Full-Stack Developer'}
         </div>
 
         <div
           style={{
             marginTop: 36,
-            fontSize: 108,
+            fontSize: content ? 92 : 108,
             fontWeight: 700,
             color: '#F2F3F8',
             letterSpacing: -2,
           }}
         >
-          {profile.professionalName}
+          {content?.title ?? profile.professionalName}
         </div>
 
         <div

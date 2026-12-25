@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { MessageCircle, Mail, Linkedin, Github } from 'lucide-react';
 import { profile, mailtoLink } from '@/data/profile';
 import { Link } from '@/i18n/navigation';
-import { PIURA_PATH } from '@/i18n/routing';
+import { PIURA_PATH, PRIVACY_PATH } from '@/i18n/routing';
 
 export default async function Footer() {
   const t = await getTranslations('footer');
@@ -39,12 +39,20 @@ export default async function Footer() {
         </div>
 
         {locale === 'es' && (
-          <Link
-            href={PIURA_PATH}
-            className="inline-flex min-h-[44px] items-center text-sm text-mist/70 underline-offset-4 transition-colors hover:text-violet-light hover:underline"
-          >
-            Páginas web en Piura
-          </Link>
+          <div className="flex flex-wrap justify-center gap-x-6">
+            {[
+              { href: PIURA_PATH, label: 'Páginas web en Piura' },
+              { href: PRIVACY_PATH, label: 'Política de privacidad' },
+            ].map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className="inline-flex min-h-[44px] items-center text-sm text-mist/70 underline-offset-4 transition-colors hover:text-violet-light hover:underline"
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
         )}
 
         <p className="text-xs text-mist/60">
